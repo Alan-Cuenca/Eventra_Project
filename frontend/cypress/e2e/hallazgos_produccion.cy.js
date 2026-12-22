@@ -92,7 +92,7 @@ describe('Indicador de conexión', () => {
 describe('Configuración global del Super Admin', () => {
   const GUARDADA = {
     plataforma: { nombre_comercial: 'EVENTRA', correo_soporte: 'soporte@real.com' },
-    transferencia: { titular: 'Titular Real', numero_cuenta: '2210101010', cedula: '1850116508', correo_notificacion: 'pagos@real.com' },
+    transferencia: { titular: 'Titular Real', numero_cuenta: '0000000000', cedula: '0011223344', correo_notificacion: 'pagos@real.com' },
     planes: { basico_precio: 49, premium_precio: 99, premium_max_usuarios: 60, dias_gracia_facturacion: 5 },
     seguridad: { expiracion_jwt_horas: 8 },
   };
@@ -106,7 +106,7 @@ describe('Configuración global del Super Admin', () => {
     cy.contains('button', 'Restaurar Predeterminados').should('be.disabled');
     cy.get('[data-cy="guardar-configuracion"]', { timeout: 6000 }).should('not.be.disabled').click();
     cy.wait('@guardar').its('request.body').then((body) => {
-      expect(body.transferencia).to.include({ titular: 'Titular Real', numero_cuenta: '2210101010' });
+      expect(body.transferencia).to.include({ titular: 'Titular Real', numero_cuenta: '0000000000' });
       expect(body.planes).to.include({ premium_max_usuarios: 60, dias_gracia_facturacion: 5 });
       expect(body.plataforma.correo_soporte).to.eq('soporte@real.com');
     });
@@ -127,7 +127,7 @@ describe('Configuración global del Super Admin', () => {
     cy.visitarComo(5, '/super-admin/configuracion');
     cy.on('window:confirm', () => true);
     cy.contains('button', 'Restaurar Predeterminados').should('not.be.disabled').click();
-    cy.wait('@guardar').its('request.body.transferencia').should('include', { titular: 'Titular Real', numero_cuenta: '2210101010' });
+    cy.wait('@guardar').its('request.body.transferencia').should('include', { titular: 'Titular Real', numero_cuenta: '0000000000' });
   });
 });
 
