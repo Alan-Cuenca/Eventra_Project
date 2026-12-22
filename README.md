@@ -125,8 +125,8 @@ Toda la plataforma sigue estrictamente las directrices del manual de diseño ofi
 ## 🚀 Instalación y Puesta en Marcha Local
 
 ### Prerrequisitos
-* Node.js v18 o superior.
-* npm v9 o superior.
+* Node.js v22 o superior (la CI usa la 24).
+* npm, incluido con Node.js.
 * Base de datos PostgreSQL (local o instancia de Supabase).
 
 ### 1. Clonar el Repositorio
@@ -185,12 +185,19 @@ La aplicación estará disponible en: `http://localhost:5173/`
 
 ## 🧪 Pruebas Automatizadas y Calidad de Código
 
+### Pruebas del Backend
+```bash
+cd backend
+npm test
+```
+*Suite de Jest: reglas de negocio, autenticación, aislamiento entre empresas y cotizaciones.*
+
 ### Pruebas Unitarias del Frontend
 ```bash
 cd frontend
 npm test
 ```
-*Ejecuta 26 pruebas sobre la consola del Super Administrador, validaciones de seguridad de tenants y flujo de activación.*
+*Ejecuta las pruebas de Vitest y las de la consola del Super Administrador. Ambas suites corren en GitHub Actions en cada pull request.*
 
 ### Compilación y Empaquetado para Producción
 ```bash

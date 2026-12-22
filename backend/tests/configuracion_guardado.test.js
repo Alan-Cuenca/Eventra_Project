@@ -15,7 +15,7 @@ process.env.PORT = '0';
 
 const GUARDADO = {
   plataforma: { correo_soporte: 'soporte@real.com' },
-  transferencia: { titular: 'Titular Real', numero_cuenta: '2210101010' },
+  transferencia: { titular: 'Titular Real', numero_cuenta: '0000000000' },
   planes: { premium_max_usuarios: 60, dias_gracia_facturacion: 5 },
 };
 let falloLectura = false;
@@ -47,7 +47,7 @@ describe('PUT /api/configuracion', () => {
     expect(res.status).toBe(200);
     const guardado = escrituras[0];
     expect(guardado.planes).toEqual({ premium_max_usuarios: 80, dias_gracia_facturacion: 5 });
-    expect(guardado.transferencia).toEqual({ titular: 'Nuevo Titular', numero_cuenta: '2210101010' });
+    expect(guardado.transferencia).toEqual({ titular: 'Nuevo Titular', numero_cuenta: '0000000000' });
     expect(guardado.plataforma).toEqual({ correo_soporte: 'soporte@real.com' });
   });
 });
